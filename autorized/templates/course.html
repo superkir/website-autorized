@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card" style="max-width:900px; margin:40px auto; padding:30px; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-radius:12px; background:#fff;">
+    <h2 style="text-align:center; color:#34495e;">Курс: {{ course_name }}</h2>
+    <p style="text-align:center; color:#555;">Виберіть урок для перегляду:</p>
+
+    <div style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+        {% for lesson in lessons %}
+        <div style="padding:15px; border:1px solid #ccc; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span>{{ lesson.title }}</span>
+            <button onclick="openLesson('{{ lesson.video_id }}')" class="button">Переглянути</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div id="videoContainer" style="margin-top:30px; text-align:center;"></div>
+
+    <a href="/" class="button" style="margin-top:20px; display:block; text-align:center;">Назад</a>
+</section>
+
+<script>
+function openLesson(videoId) {
+    const container = document.getElementById("videoContainer");
+    container.innerHTML = `
+        <iframe width="800" height="450" src="https://www.youtube.com/embed/${videoId}" 
+        title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; 
+        clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    `;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card" style="max-width:600px; margin:40px auto; padding:30px; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-radius:12px; background:#fff;">
+    <h1 style="text-align:center; color:#2c3e50;">FastAPI Courses</h1>
+
+    {% if user %}
+        <p style="text-align:center; font-size:16px; color:#555;">
+            Ви увійшли як <strong>{{ user.username }}</strong>
+        </p>
+
+        <div style="margin-top:30px; text-align:center;">
+            <h2 style="color:#34495e;">Платформа курсів</h2>
+            <p style="margin:10px 0; font-size:16px; color:#666;">Вітаємо, {{ user.username }}!</p>
+
+            <div class="actions" style="margin-top:20px;">
+                <a href="/course/python" class="button" style="margin:5px;">Python</a>
+                <a href="/course/html" class="button" style="margin:5px;">HTML</a>
+                <a href="/course/javascript" class="button" style="margin:5px;">JavaScript</a>
+            </div>
+
+            <div class="actions" style="margin-top:25px;">
+                <a href="/profile" class="button secondary" style="margin:5px;">Профіль</a>
+                <a href="/logout" class="button" style="margin:5px;">Вийти</a>
+            </div>
+        </div>
+
+    {% else %}
+        <p style="text-align:center; font-size:16px; color:#555;">
+            Сторінки реєстрації та авторизації.
+        </p>
+
+        <div class="actions" style="text-align:center; margin-top:20px;">
+            <a href="/register" class="button" style="margin:5px;">Реєстрація</a>
+            <a href="/login" class="button secondary" style="margin:5px;">Авторизація</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card" style="max-width:600px; margin:40px auto; padding:30px; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-radius:12px; background:#fff; text-align:center;">
+    <h2>Профіль: {{ user.username }}</h2>
+    <p>Вивчає курси Python, HTML, javascript.</p>
+    <a href="/" class="button" style="margin-top:20px;">Назад</a>
+
+    <h3>Змінити username</h3>
+    <input id="usernameInput" placeholder="Новий username">
+    <button onclick="changeUsername()" class="button" style="margin-top:20px;">Змінити</button>
+
+    <h3>Змінити пароль</h3>
+    <input id="oldPass" type="password" placeholder="Старий пароль">
+    <input id="newPass" type="password" placeholder="Новий пароль">
+    <button onclick="changePassword()" class="button" style="margin-top:20px;">Змінити</button>
+
+    <p id="msg"></p>
+
+    <script>
+        async function changeUsername() {
+            const new_username = document.getElementById("usernameInput").value;
+        
+            const res = await fetch("/change-username", {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body: `new_username=${encodeURIComponent(new_username)}`
+            });
+        
+            const data = await res.json();
+            document.getElementById("msg").innerText = data.message || "Готово";
+        }
+        
+        async function changePassword() {
+            const old_password = document.getElementById("oldPass").value;
+            const new_password = document.getElementById("newPass").value;
+        
+            const res = await fetch("/change-password", {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body: `old_password=${encodeURIComponent(old_password)}&new_password=${encodeURIComponent(new_password)}`
+            });
+        
+            const data = await res.json();
+            document.getElementById("msg").innerText = data.message || "Готово";
+        }
+        </script>
+</section>
+{% endblock %}
